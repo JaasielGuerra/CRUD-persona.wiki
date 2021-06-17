@@ -103,6 +103,31 @@ imagen modelo
 
 **DAOManager:** es una clase que implementa el [singleton](https://refactoring.guru/es/design-patterns/singleton), en ella se deben instanciar cada uno de los DAO que se vayan creando, de este modo tener una única instancia de ellos en toda la aplicación.
 
+**EMFactory:** es otra de las clases que implementan [singleton](https://refactoring.guru/es/design-patterns/singleton), esta clase es para mantener una única instancia de `EntityManagerFactory`.
+
+**Parameter:** es un modelo para enviar parámetros de consulta a los DAO.
+
+## Implementando un DAO
+
+Para implementar el patrón DAO, se debe extender de la siguiente clase como se ve a continuación. Se indica el tipo de entidad, el tipo de llave primaria para esa entidad, y se llama al constructor padre con la instrucción `super`
+```java
+/**
+ *
+ * @author jaasi
+ */
+public class PersonaDAO extends DAOImpl<Persona, Integer> implements Serializable {
+
+    public PersonaDAO(EntityManagerFactory emf) {
+
+        super(Persona.class, emf.createEntityManager());
+
+    }
+
+}
+```
+
+## Registrar el DAO
+
 Primero se crea el objeto
 ```java
     private final PersonaDAO personaDAO;
@@ -120,23 +145,7 @@ Por último se crea su metodo  `get`, ojo, solo `get`
     }
 ```
 
-Para implementar el patrón DAO, se debe extender de la siguiente clase como se ve a continuación
 
-```java
-/**
- *
- * @author jaasi
- */
-public class PersonaDAO extends DAOImpl<Persona, Integer> implements Serializable {
-
-    public PersonaDAO(EntityManagerFactory emf) {
-
-        super(Persona.class, emf.createEntityManager());
-
-    }
-
-}
-```
 
 # Uso utilidades
 # Uso componente JGImageChoose
