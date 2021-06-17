@@ -95,6 +95,8 @@ Es buena práctica realizar la instancia de la aplicación dentro del método qu
 
 # Uso patrón DAO
 
+## Paquete com.apioriente.appsoporte.model
+
 Dentro del paquete `model` se encuentran las siguientes clases
 
 imagen modelo
