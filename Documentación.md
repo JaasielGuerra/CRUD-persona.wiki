@@ -21,7 +21,7 @@ En la vista no debe haber nada mas que código de vista
 imagen codigo-vista
 
 
-El controlador, debe recibir a la vista en su parámetro
+El controlador, debe recibir a la vista en su parámetro.
 [Ir a controller](https://github.com/JaasielGuerra/CRUD-persona/blob/master/AppSoporte/src/main/java/com/apioriente/appsoporte/controller/CrudPersonaController.java)
 
 ``` java
@@ -72,7 +72,7 @@ El controlador, debe recibir a la vista en su parámetro
     }
 
 ```
-Ahora para conectar ambos objetos se hace le siguiente forma, primero se crea la instancia de la vista, luego la del controlador, y se pasa la vista en su parámetro
+Ahora para conectar ambos objetos se hace le siguiente forma, primero se crea la instancia de la vista, luego la del controlador, y se pasa la vista en su parámetro.
 [Ir al código](https://github.com/JaasielGuerra/CRUD-persona/blob/master/AppSoporte/src/main/java/com/apioriente/appsoporte/Main.java)
 
 ```java
