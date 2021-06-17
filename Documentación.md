@@ -78,6 +78,21 @@ Ahora para conectar ambos objetos se hace le siguiente forma, primero se crea la
     CrudPersonaController crudPersonaController = new CrudPersonaController(frmCrudPersona);
 ```
 
+Es buena práctica realizar la instancia de la aplicación dentro del método que java swing proporciona, para que se ejecute dentro del hilo correspondiente
+
+```java
+  /**
+   * Es una buena practica hacer la instancia de la aplicacion dentro del
+   * hilo que swing proporciona
+   */
+   SwingUtilities.invokeLater(() -> {
+
+   FrmCrudPersona frmCrudPersona = new FrmCrudPersona();
+   CrudPersonaController crudPersonaController = new CrudPersonaController(frmCrudPersona);
+
+   });
+```
+
 # Uso patrón DAO
 # Uso utilidades
 # Uso componente JGImageChoose
