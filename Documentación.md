@@ -99,46 +99,23 @@ Dentro del paquete `model` se encuentran las siguientes clases
 
 imagen modelo
 
-**DAOManager:** es una clase que implementa el [singleton](https://refactoring.guru/es/design-patterns/singleton), en ella se deben instanciar cada uno de los DAO que se vayan creando, de este modo tener una única instancia de ellos en toda la aplicación
+**DAOManager:** es una clase que implementa el [singleton](https://refactoring.guru/es/design-patterns/singleton), en ella se deben instanciar cada uno de los DAO que se vayan creando, de este modo tener una única instancia de ellos en toda la aplicación.
 
+Primero se crea el objeto
 ```java
-/**
- *
- * @author Jaasiel Guerra
- */
-public class DAOManager {
-
-    private static DAOManager dAOManager;
-
-    private final EntityManagerFactory emf = EMFactory.getEMFactory();
-
-    /**
-     * Aqui van los DAO que vayamos creando
-     */
     private final PersonaDAO personaDAO;
+```
 
-    //evitar instancias con new
-    private DAOManager() {
-        personaDAO = new PersonaDAO(emf);
-    }
+Se crea la instancia dentro del constructor de la clase, que cabe destacar que su modificador de alcance es `private`
+```java
+    personaDAO = new PersonaDAO(emf);
+```
 
-    public static DAOManager getInstancia() {
-        if (dAOManager == null) {
-            dAOManager = new DAOManager();
-        }
-        return dAOManager;
-    }
-
-    /**
-     * Metodo para devolver el DAO
-     *
-     * @return
-     */
-    public PersonaDAO getPersonaDAO() {
+Por último se crea su metodo  `get`, ojo, solo `get`
+```java
+   public PersonaDAO getPersonaDAO() {
         return personaDAO;
     }
-
-}
 ```
 
 Para implementar el patrón DAO, se debe extender de la siguiente clase como se ve a continuación
