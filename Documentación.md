@@ -2,7 +2,7 @@
 
 Para organizar los paquetes se usa el patrón MVC, independientemente se crean otros paquetes como para utilidades, recursos, etc, pero los principales son: controller, view y model.
 
-imagen paquetes
+![paquetes](https://github.com/JaasielGuerra/CRUD-persona/blob/master/img/paquetes.png)
 
 # Conectar View y controller
 
@@ -10,16 +10,15 @@ imagen paquetes
 
 Primero, los componentes que se desea controlar, deben ser públicos, los que aparecen señalados están con el modificador `public`
 
-imagen componentes-publicos
+![publicos](https://github.com/JaasielGuerra/CRUD-persona/blob/master/img/componentes-publicos.png)
 
 Para nombras los componentes, es recomendable usar prefijos, para identificar a los componentes más fácil. Se puede encontrar informacion de la nomenclatura para los prefijos aqui: https://losteletubbies2019.blogspot.com/p/awt-en-java.html
 
-imagen prefijos
+![prefijos](https://github.com/JaasielGuerra/CRUD-persona/blob/master/img/prefijos.png)
 
 En la vista no debe haber nada mas que código de vista
 
-imagen codigo-vista
-
+![codigo-vista](https://github.com/JaasielGuerra/CRUD-persona/blob/master/img/codigo-vista.png)
 
 El controlador, debe recibir a la vista en su parámetro.
 [Ir a controller](https://github.com/JaasielGuerra/CRUD-persona/blob/master/AppSoporte/src/main/java/com/apioriente/appsoporte/controller/CrudPersonaController.java)
@@ -101,7 +100,7 @@ Es buena práctica realizar la instancia de la aplicación dentro del método qu
 
 Dentro del paquete `model` se encuentran las siguientes clases
 
-imagen modelo
+![modelo](https://github.com/JaasielGuerra/CRUD-persona/blob/master/img/modelo.png)
 
 **DAOManager:** es una clase que implementa el [singleton](https://refactoring.guru/es/design-patterns/singleton), en ella se deben instanciar cada uno de los DAO que se vayan creando, de este modo tener una única instancia de ellos en toda la aplicación.
 
@@ -113,7 +112,7 @@ imagen modelo
 
 Dentro del paquete servicios se encuntran las siguientes clases e interfaces
 
-imagen servicios
+![servicios](https://github.com/JaasielGuerra/CRUD-persona/blob/master/img/servicios.png)
 
 **CRUD:** interfaz que contiene los metodos comunes para un CRUD
 
@@ -243,7 +242,7 @@ Se hace uso de la utilidad `ValidarJTextField`.
 
 Y en caso de que la validación falle, se verá asi.
 
-imagen validacion
+![validacion](https://github.com/JaasielGuerra/CRUD-persona/blob/master/img/validacion.png)
 
 ## Llenar tabla con datos
 
