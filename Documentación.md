@@ -87,8 +87,8 @@ Es buena práctica realizar la instancia de la aplicación dentro del método qu
    */
    SwingUtilities.invokeLater(() -> {
 
-   FrmCrudPersona frmCrudPersona = new FrmCrudPersona();
-   CrudPersonaController crudPersonaController = new CrudPersonaController(frmCrudPersona);
+     FrmCrudPersona frmCrudPersona = new FrmCrudPersona();
+     CrudPersonaController crudPersonaController = new CrudPersonaController(frmCrudPersona);
 
    });
 ```
