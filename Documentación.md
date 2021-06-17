@@ -273,7 +273,7 @@ El primer paso sería darle una imagen por defecto desde el inicio.
         frmCrudPersona.fotoPersona.setImagePath("ruta_hacia_imagen");
 ```
 
-Ahora para obtener y guardar la imagen en disco se hace de la siguiente manera. Para la realización de esta tarea se apoya de la API JavaNIO, su documentación está [aquí](https://www.tutorialspoint.com/java_nio/java_nio_file.htm)
+Ahora para obtener y guardar la imagen en disco se hace de la siguiente manera. Para la realización de esta tarea se apoya de la API JavaNIO, su documentación está [aquí](https://www.tutorialspoint.com/java_nio/java_nio_file.htm), esta forma parte de las librerías estándar de Java, no hay que incluir dependencias.
 
 ```java
         //nombre de la imagen a guardar
