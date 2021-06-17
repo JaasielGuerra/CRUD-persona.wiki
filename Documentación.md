@@ -71,11 +71,11 @@ El controlador, debe recibir a la vista en su parámetro
     }
 
 ```
-Ahora para conectar ambos objetos se hace le siguiente forma
+Ahora para conectar ambos objetos se hace le siguiente forma, primero se crea la instancia de la vista, luego la del controlador, y se pasa la vista en su parámetro
 
 ```java
-
-
+    FrmCrudPersona frmCrudPersona = new FrmCrudPersona();
+    CrudPersonaController crudPersonaController = new CrudPersonaController(frmCrudPersona);
 ```
 
 # Uso patrón DAO
