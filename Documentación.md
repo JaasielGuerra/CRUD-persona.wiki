@@ -94,5 +94,70 @@ Es buena práctica realizar la instancia de la aplicación dentro del método qu
 ```
 
 # Uso patrón DAO
+
+Dentro del paquete `model` se encuentran las siguientes clases
+
+imagen modelo
+
+**DAOManager:** es una clase que implementa el [singleton](https://refactoring.guru/es/design-patterns/singleton), en ella se deben instanciar cada uno de los DAO que se vayan creando, de este modo tener una única instancia de ellos en toda la aplicación
+
+```java
+/**
+ *
+ * @author Jaasiel Guerra
+ */
+public class DAOManager {
+
+    private static DAOManager dAOManager;
+
+    private final EntityManagerFactory emf = EMFactory.getEMFactory();
+
+    /**
+     * Aqui van los DAO que vayamos creando
+     */
+    private final PersonaDAO personaDAO;
+
+    //evitar instancias con new
+    private DAOManager() {
+        personaDAO = new PersonaDAO(emf);
+    }
+
+    public static DAOManager getInstancia() {
+        if (dAOManager == null) {
+            dAOManager = new DAOManager();
+        }
+        return dAOManager;
+    }
+
+    /**
+     * Metodo para devolver el DAO
+     *
+     * @return
+     */
+    public PersonaDAO getPersonaDAO() {
+        return personaDAO;
+    }
+
+}
+```
+
+Para implementar el patrón DAO, se debe extender de la siguiente clase como se ve a continuación
+
+```java
+/**
+ *
+ * @author jaasi
+ */
+public class PersonaDAO extends DAOImpl<Persona, Integer> implements Serializable {
+
+    public PersonaDAO(EntityManagerFactory emf) {
+
+        super(Persona.class, emf.createEntityManager());
+
+    }
+
+}
+```
+
 # Uso utilidades
 # Uso componente JGImageChoose
