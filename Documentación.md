@@ -209,6 +209,7 @@ Para eso se llama al metodo `update()`
 ### Realizar consultas
 
 [Documentación de JPQL](https://wiki.eclipse.org/EclipseLink/UserGuide/JPA/Basic_JPA_Development/Querying/JPQL)
+
 [Expresiones JPQL](https://www.eclipse.org/eclipselink/documentation/2.7/jpa/extensions/jpql.htm#BABCIECD)
 
 En este ejemplo, se están consultando todos los registros que estén con estado = 1.
