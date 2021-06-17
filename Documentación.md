@@ -228,4 +228,47 @@ Se ejecuta la consulta y se obtienen los datos.
 ```
 Se observa como el parámetro declararado como `estado` concuerda con el parámetro que se indica en la consulta `:estado`
 # Uso utilidades
+
+## Validar JTextField
+
+Se hace uso de la utilidad `ValidarJTextField`.
+
+```java
+        boolean camposVacios = ValidarJTextField.camposVacios(frmCrudPersona.txtNombre, frmCrudPersona.txtApellido);
+        if (camposVacios) {
+            MsjValidacion.msjJTextFieldRequeridos(frmCrudPersona);
+            return; //retornar para no continuar con la ejecucion del metodo
+        }
+```
+
+Y en caso de que la validación falle, se verá asi.
+
+imagen validacion
+
+## Llenar tabla con datos
+
+Se hace uso de la utilidad `TablaUtil`.
+
+Se debe respetar que el orden en que estan los campos en la tabla, asi es como deben colocarse los campos deseados en el arreglo String[], y tambien el nombre de los campos no debe ser como estan el la tabla de la base de datos, sino como fueron mapeados en Java. [Ver entidad Persona](https://github.com/JaasielGuerra/CRUD-persona/blob/master/AppSoporte/src/main/java/com/apioriente/appsoporte/model/entidades/Persona.java)
+
+```java
+        String[] campos = {"idPersona", "nombre", "apellido"}; //se crea el arreglo de los campos deseados para mostrar en la tabla
+        TablaUtil.llenarTablaConEntity(frmCrudPersona.tblPersonas, personas, campos, 0);
+```
+Solo con hacer uso de este metodo de la utilidad, se va llenar la tabla con los datos y campos indicados, no hay que hacer nada más...
+
 # Uso componente JGImageChoose
+
+La documentación respectiva para incluir el componente en Netbeans y la información de cada método publico están [aquí](https://github.com/JaasielGuerra/JGImageChoose)
+
+## Usar el componente
+
+El primer paso sería darle una imagen por defecto desde el inicio
+
+```java
+       /**
+         * Es importante darle una imagen por defecto al componente desde el
+         * inicio
+         */
+        frmCrudPersona.fotoPersona.setImagePath("ruta/hacia/imagen");
+```
