@@ -208,6 +208,9 @@ Para eso se llama al metodo `update()`
 
 ### Realizar consultas
 
+[Documentación de JPQL](https://wiki.eclipse.org/EclipseLink/UserGuide/JPA/Basic_JPA_Development/Querying/JPQL)
+[Expresiones JPQL](https://www.eclipse.org/eclipselink/documentation/2.7/jpa/extensions/jpql.htm#BABCIECD)
+
 En este ejemplo, se están consultando todos los registros que estén con estado = 1.
 
 Primero se crea una lista de parámetros que deseamos enviar a la consulta.
@@ -222,6 +225,6 @@ Se ejecuta la consulta y se obtienen los datos.
 ```java
  List<Persona> personas = personaDAO.readByQuery("SELECT p FROM Persona p WHERE p.estado = :estado", p);
 ```
-
+Se observa como el parámetro declararado como `estado` concuerda con el parámetro que se indica en la consulta `:estado`
 # Uso utilidades
 # Uso componente JGImageChoose
