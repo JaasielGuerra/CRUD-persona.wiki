@@ -4,7 +4,7 @@ Para organizar los paquetes se usa el patrón MVC, independientemente se crean o
 
 imagen paquetes
 
-# View y controller
+# Conectar View y controller
 
 Para conectar ambas capas de la aplicación se hace lo siguiente:
 
@@ -12,19 +12,29 @@ Para conectar ambas capas de la aplicación se hace lo siguiente:
 
 imagen componentes-publicos
 
-2. Para nombras los componentes, es recomendable usar prefijos, para identificar a los componentes más fácil.
-Se puede encontrar informacion de la nomenclatura para los prefijos aqui: https://losteletubbies2019.blogspot.com/p/awt-en-java.html
+2. Para nombras los componentes, es recomendable usar prefijos, para identificar a los componentes más fácil. Se puede encontrar informacion de la nomenclatura para los prefijos aqui: https://losteletubbies2019.blogspot.com/p/awt-en-java.html
 
 imagen prefijos
 
-En la vista no debe haber nada mas que codigo de vista
+En la vista no debe haber nada mas que código de vista
 
 imagen codigo-vista
 
 
+3. El controlador, debe recibir a la vista en su parámetro
 
-
-
+``` java
+    /**
+     * El constructor recibe la vista como parametro para tomar el control de
+     * ella
+     *
+     * @param frmCrudPersona
+     */
+    public CrudPersonaController(FrmCrudPersona frmCrudPersona) {
+        this.frmCrudPersona = frmCrudPersona;
+        init();
+    }
+```
 
 
 # Uso patrón DAO
