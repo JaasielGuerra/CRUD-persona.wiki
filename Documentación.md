@@ -35,7 +35,42 @@ imagen codigo-vista
         init();
     }
 ```
+ Es una buena práctica inicializar cosas en un metodo fuera del constructor, por ejemplo un método llamado `init()`
 
+```java
+   /**
+     * Programar los eventos aqui, u otras rutinas de inicializacion, como por
+     * ejemplo consultas a base de datos, reinicio de formularios, etc...
+     *
+     * NOTA: Recordar que este metodo solo se llama una sola vez cuando esta
+     * clase es instanciada
+     */
+    private void init() {
+        frmCrudPersona.btnGuardar.addActionListener((ae) -> {
+            registrarPersona();
+        });
+        frmCrudPersona.btnActualizar.addActionListener((ae) -> {
+            actualizarPersona();
+        });
+        frmCrudPersona.btnEditar.addActionListener((ae) -> {
+            editarPersona();
+        });
+        frmCrudPersona.btnEliminar.addActionListener((ae) -> {
+            eliminarPersona();
+        });
+        frmCrudPersona.btnConsultar.addActionListener((ae) -> {
+            consultarPersonas();
+        });
+
+        personaDAO = DAOManager.getInstancia().getPersonaDAO();
+
+        resetFormulario();
+        consultarPersonas();
+
+        frmCrudPersona.setVisible(true);
+    }
+
+```
 
 # Uso patrón DAO
 # Uso utilidades
