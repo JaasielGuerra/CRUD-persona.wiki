@@ -109,9 +109,25 @@ imagen modelo
 
 **Parameter:** es un modelo para enviar parámetros de consulta a los DAO.
 
+## Paquete com.apioriente.appsoporte.model.dao.servicio
+
+Dentro del paquete servicios se encuntran las siguientes clases e interfaces
+
+imagen servicios
+
+**CRUD:** interfaz que contiene los metodos comunes para un CRUD
+
+**CRUDImpl:** Implementación metodos CRUD
+
+**DAO:** Interfaz de los método comunes para consultar
+
+**DAOImplm:** Implementa los metodos contenidos en **DAO** para realizar consultas
+
 ## Implementando un DAO
 
-Para implementar el patrón DAO, se debe extender de la siguiente clase como se ve a continuación. Se indica el tipo de entidad, el tipo de llave primaria para esa entidad, y se llama al constructor padre con la instrucción `super`
+Antes de continuar, de antemano ya se deberia tener mapeada la entidad para el cual vamos a crear el DAO.
+
+Para implementar el patrón DAO, se debe extender de la siguiente clase como se ve a continuación. Se indica el tipo de entidad, el tipo de llave primaria para esa entidad, y se llama al constructor padre con la instrucción `super`. [Ir al código](https://github.com/JaasielGuerra/CRUD-persona/blob/master/AppSoporte/src/main/java/com/apioriente/appsoporte/model/dao/PersonaDAO.java)
 ```java
 /**
  *
@@ -129,6 +145,7 @@ public class PersonaDAO extends DAOImpl<Persona, Integer> implements Serializabl
 ```
 
 ## Registrar el DAO
+[Ir al código](https://github.com/JaasielGuerra/CRUD-persona/blob/master/AppSoporte/src/main/java/com/apioriente/appsoporte/model/DAOManager.java)
 
 Primero se crea el objeto
 ```java
@@ -147,7 +164,64 @@ Por último se crea su metodo  `get`, ojo, solo `get`
     }
 ```
 
+## Usar el DAO
 
+Para usar un DAO primero se obtiene su instancia así
+
+```java
+   private PersonaDAO personaDAO; //objeto DAO
+
+   personaDAO = DAOManager.getInstancia().getPersonaDAO(); //obtener instancia
+```
+
+Generalmente la instancia se hace dentro del método `init()` antes descrito al inicio de la documentación.
+
+### Crear una entidad
+
+Para crear una entidad en la base de datos se llama al método `create()`
+
+```java
+        try {
+
+            personaDAO.create(entity);
+
+        } catch (Exception ex) {
+            
+        }
+```
+
+### Actualizar entidad
+
+Para eso se llama al metodo `update()`
+
+```java
+
+        try {
+           
+            personaDAO.update(entity);
+
+        } catch (Exception ex) {
+           
+        }
+      
+```
+
+### Realizar consultas
+
+En este ejemplo, se están consultando todos los registros que estén con estado = 1.
+
+Primero se crea una lista de parámetros que deseamos enviar a la consulta.
+
+```java
+ List<Parameter> p = new ArrayList<>();
+ p.add(new Parameter("estado", 1));
+```
+
+Se ejecuta la consulta y se obtienen los datos.
+
+```java
+ List<Persona> personas = personaDAO.readByQuery("SELECT p FROM Persona p WHERE p.estado = :estado", p);
+```
 
 # Uso utilidades
 # Uso componente JGImageChoose
