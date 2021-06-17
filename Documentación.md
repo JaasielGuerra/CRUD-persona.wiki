@@ -6,13 +6,13 @@ imagen paquetes
 
 # Conectar View y controller
 
-Para conectar ambas capas de la aplicación se hace lo siguiente:
+**Para conectar ambas capas de la aplicación se hace lo siguiente:**
 
-1. Primer, los componentes que se desea controlar, deben ser publicos, los que aparecen señalados están con el modificador `public`
+Primer, los componentes que se desea controlar, deben ser publicos, los que aparecen señalados están con el modificador `public`
 
 imagen componentes-publicos
 
-2. Para nombras los componentes, es recomendable usar prefijos, para identificar a los componentes más fácil. Se puede encontrar informacion de la nomenclatura para los prefijos aqui: https://losteletubbies2019.blogspot.com/p/awt-en-java.html
+Para nombras los componentes, es recomendable usar prefijos, para identificar a los componentes más fácil. Se puede encontrar informacion de la nomenclatura para los prefijos aqui: https://losteletubbies2019.blogspot.com/p/awt-en-java.html
 
 imagen prefijos
 
@@ -21,7 +21,7 @@ En la vista no debe haber nada mas que código de vista
 imagen codigo-vista
 
 
-3. El controlador, debe recibir a la vista en su parámetro
+El controlador, debe recibir a la vista en su parámetro
 
 ``` java
     /**
@@ -69,6 +69,12 @@ imagen codigo-vista
 
         frmCrudPersona.setVisible(true);
     }
+
+```
+Ahora para conectar ambos objetos se hace le siguiente forma
+
+```java
+
 
 ```
 
