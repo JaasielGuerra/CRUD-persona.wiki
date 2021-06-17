@@ -12,7 +12,8 @@ Para conectar ambas capas de la aplicación se hace lo siguiente:
 
 imagen componentes-publicos
 
-2. Para nombras los componentes, es recomendable usar prefijos, para identificar a los componentes más fácil
+2. Para nombras los componentes, es recomendable usar prefijos, para identificar a los componentes más fácil.
+Se puede encontrar informacion de la nomenclatura para los prefijos aqui: https://losteletubbies2019.blogspot.com/p/awt-en-java.html
 
 imagen prefijos
 
