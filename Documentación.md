@@ -263,12 +263,51 @@ La documentación respectiva para incluir el componente en Netbeans y la informa
 
 ## Usar el componente
 
-El primer paso sería darle una imagen por defecto desde el inicio
+El primer paso sería darle una imagen por defecto desde el inicio.
 
 ```java
        /**
          * Es importante darle una imagen por defecto al componente desde el
          * inicio
          */
-        frmCrudPersona.fotoPersona.setImagePath("ruta/hacia/imagen");
+        frmCrudPersona.fotoPersona.setImagePath("ruta_hacia_imagen");
 ```
+
+Ahora para obtener y guardar la imagen en disco se hace de la siguiente manera.
+
+```java
+        //nombre de la imagen a guardar
+        String imagen = obtenerNombreImagen(frmCrudPersona.fotoPersona.getImagePath());
+
+        //el componente JGImageChoose devuelve la ruta donde esta la imagen
+        Path origen = Paths.get(frmCrudPersona.fotoPersona.getImagePath());
+
+        //el destino es donde se desea guardar la imagen en disco
+        //en este caso se guarda en el directorio del usuario
+        Path destino = Paths.get("ruta_deseada" + File.separator + imagen);
+
+        try {
+            Files.copy(origen, destino, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException ex) {
+            
+        }
+```
+
+Entiendase que el metodo `obtenerNombreImagen()` es el siguiente.
+
+No tiene mucha importancia explicar como hace su objetivo, mas sí, es importante explicar que hace, y justamente es obtener el nombre del archivo seleccionado dada una ruta absoluta. Ejemplo `"ruta/hacia/imagen.png"` el método toma esa ruta y devuelve lo siguiente `"imagen.png"`.
+
+```java
+    /**
+     * Obtener el nombre de la imagen que se carga
+     *
+     * @param ruta
+     * @return
+     */
+    private String obtenerNombreImagen(String ruta) {
+        String[] split = ruta.split(File.separator);
+        return split[split.length - 1];
+    }
+```
+
+
